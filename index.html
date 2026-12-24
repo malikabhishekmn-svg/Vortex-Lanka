@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Lanka | Software & Web Solutions</title>
+    <meta name="description" content="Vortex Lanka - Building the Next Generation of Digital Solutions. Web Development, Mobile Apps, Custom LMS & Automation in Sri Lanka.">
+    
+    <!-- Google Fonts: Outfit for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050b18',
+                            900: '#0a1428',
+                            800: '#0f1d3a',
+                        },
+                        cyan: {
+                            electric: '#00d4ff',
+                        },
+                        royal: {
+                            DEFAULT: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Glassmorphism, Glow & Animation Styles -->
+    <style>
+        body {
+            background-color: #050b18;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 12px 40px -10px rgba(0, 212, 255, 0.18), 0 0 20px rgba(37, 99, 235, 0.12);
+            transform: translateY(-4px);
+        }
+
+        /* Sticky Glass Nav */
+        .glass-nav {
+            background: rgba(5, 11, 24, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Primary Glow Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #2563eb 0%, #00d4ff 100%);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 32px rgba(0, 212, 255, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 55%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050b18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00d4ff;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ==================== 1. STICKY GLASSMORPHIC NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Custom Geometric Double-Layered 'V' SVG Logo -->
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="vortexGradMain" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2563eb"/>
+                                <stop offset="55%" stop-color="#00d4ff"/>
+                                <stop offset="100%" stop-color="#ffffff"/>
+                            </linearGradient>
+                            <linearGradient id="vortexGradInner" x1="16" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00d4ff"/>
+                                <stop offset="100%" stop-color="#1d4ed8"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Outer Sharp V -->
+                        <path d="M8 12H20.5L32 41.5L43.5 12H56L36.5 56H27.5L8 12Z" fill="url(#vortexGradMain)"/>
+                        <!-- Inner Layered Ribbon V -->
+                        <path d="M19 12H26.5L32 27.5L37.5 12H45L34.8 37.5C33.8 40 30.2 40 29.2 37.5L19 12Z" fill="url(#vortexGradInner)" opacity="0.9"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl tracking-wider text-white leading-none">VORTEX <span class="text-[#00d4ff]">LANKA</span></span>
+                        <span class="text-[10px] tracking-[0.22em] text-slate-400 uppercase mt-1">Software & Web Solutions</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-slate-300 hover:text-[#00d4ff] transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-[#00d4ff] transition-colors">Services</a>
+                    <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-[#00d4ff] transition-colors">Portfolio</a>
+                    <a href="#process" class="text-sm font-medium text-slate-300 hover:text-[#00d4ff] transition-colors">Process</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-[#00d4ff] transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contact" class="btn-glow px-5 py-2.5 rounded-xl text-sm font-semibold text-white tracking-wide">
+                        Start a Project
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus:outline-none">
+                    <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a1428]/95 backdrop-blur-xl border-b border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-[#00d4ff]">Home</a>
+                <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-[#00d4ff]">Services</a>
+                <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-[#00d4ff]">Portfolio</a>
+                <a href="#process" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-[#00d4ff]">Process</a>
+                <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-[#00d4ff]">Contact</a>
+                <div class="pt-3 px-2">
+                    <a href="#contact" class="mobile-link btn-glow block w-full text-center px-5 py-3 rounded-xl text-base font-semibold text-white">
+                        Start a Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+        <!-- Animated Particle / Constellation Canvas -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- Ambient Radial Glows -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Top Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-cyan-400/25 backdrop-blur-md mb-8">
+                    <span class="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-medium text-cyan-300 tracking-wide">Sri Lanka's Modern Tech Agency</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] mb-6">
+                    Building the <span class="text-gradient">Next Generation</span> of Digital Solutions
+                </h1>
+
+                <!-- Value Proposition -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                    We engineer high-performance web applications, cross-platform mobile apps, custom LMS platforms, and intelligent automation bots tailored for ambitious businesses in Sri Lanka and worldwide.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#contact" class="btn-glow w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-white flex items-center justify-center gap-2">
+                        Get a Free Quote
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                    <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-cyan-400/40 transition-all flex items-center justify-center gap-2">
+                        View Our Work
+                    </a>
+                </div>
+
+                <!-- Floating Tech Preview / Key Metrics Bar -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="glass-card rounded-2xl p-5 text-left">
+                        <div class="text-[#00d4ff] font-display font-bold text-2xl sm:text-3xl mb-1">Web Apps</div>
+                        <p class="text-xs sm:text-sm text-slate-400">Fast, SEO-ready & scalable full-stack platforms</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-left">
+                        <div class="text-[#00d4ff] font-display font-bold text-2xl sm:text-3xl mb-1">Mobile Apps</div>
+                        <p class="text-xs sm:text-sm text-slate-400">Native-feel Flutter & Firebase Android/iOS</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-left">
+                        <div class="text-[#00d4ff] font-display font-bold text-2xl sm:text-3xl mb-1">Custom LMS</div>
+                        <p class="text-xs sm:text-sm text-slate-400">Protected video portals & QR ticketing</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-left">
+                        <div class="text-[#00d4ff] font-display font-bold text-2xl sm:text-3xl mb-1">Automation</div>
+                        <p class="text-xs sm:text-sm text-slate-400">AI WhatsApp bots & smart workflows</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SERVICES SECTION ==================== -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-[#00d4ff] font-semibold text-sm uppercase tracking-widest">What We Do</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">Core Digital Services</h2>
+                <p class="text-slate-400 text-base sm:text-lg">End-to-end engineering designed for speed, security, and modern user experience.</p>
+            </div>
+
+            <!-- 4 Interactive Glassmorphic Service Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Web Development -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-400/20 border border-cyan-400/30 flex items-center justify-center mb-6 text-[#00d4ff]">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Web Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Responsive business websites, high-converting landing pages, and full-stack web applications built with modern frameworks.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-xs font-medium text-cyan-400">
+                        <span>Responsive & SEO Optimized</span>
+                    </div>
+                </div>
+
+                <!-- Service 2: Mobile App Development -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-400/20 border border-cyan-400/30 flex items-center justify-center mb-6 text-[#00d4ff]">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Mobile App Development</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Cross-platform Flutter & Firebase Android/iOS apps with smooth animations, real-time cloud sync, and Play Store readiness.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-xs font-medium text-cyan-400">
+                        <span>Flutter & Firebase Powered</span>
+                    </div>
+                </div>
+
+                <!-- Service 3: Custom Software & LMS -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-400/20 border border-cyan-400/30 flex items-center justify-center mb-6 text-[#00d4ff]">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Custom Software & LMS</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Online class portals, protected video recording systems, student management dashboards, and automated QR event ticketing.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-xs font-medium text-cyan-400">
+                        <span>Tailored Business Systems</span>
+                    </div>
+                </div>
+
+                <!-- Service 4: Automation & Bots -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600/20 to-cyan-400/20 border border-cyan-400/30 flex items-center justify-center mb-6 text-[#00d4ff]">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Automation & Bots</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Intelligent WhatsApp bots, Gemini AI integrations, automated customer support, and custom business workflow automation.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center text-xs font-medium text-cyan-400">
+                        <span>AI & Workflow Automation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED PORTFOLIO SECTION ==================== -->
+    <section id="portfolio" class="py-24 bg-[#071024]/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Filter Buttons -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="text-[#00d4ff] font-semibold text-sm uppercase tracking-widest">Our Work</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-3">Featured Portfolio</h2>
+                </div>
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#00d4ff] text-[#050b18] transition-all">All</button>
+                    <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all">Web</button>
+                    <button data-filter="mobile" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all">Mobile</button>
+                    <button data-filter="automation" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all">Automation</button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid (Rendered via JS for clean modal data binding) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards injected dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PROCESS & TECH STACK SECTION ==================== -->
+    <section id="process" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-[#00d4ff] font-semibold text-sm uppercase tracking-widest">How We Work</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">Our Development Process</h2>
+                <p class="text-slate-400 text-base sm:text-lg">A transparent, structured workflow from initial concept to launch and ongoing support.</p>
+            </div>
+
+            <!-- 4 Numbered Process Steps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                <div class="glass-card rounded-2xl p-7 relative overflow-hidden reveal">
+                    <span class="font-display font-extrabold text-5xl text-white/5 absolute top-4 right-5 select-none">01</span>
+                    <div class="text-[#00d4ff] font-display font-bold text-sm tracking-widest mb-3">STEP 01</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Discovery</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">We analyze your business goals, target audience, and technical requirements to map out the ideal solution.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 relative overflow-hidden reveal">
+                    <span class="font-display font-extrabold text-5xl text-white/5 absolute top-4 right-5 select-none">02</span>
+                    <div class="text-[#00d4ff] font-display font-bold text-sm tracking-widest mb-3">STEP 02</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">UI/UX Design</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Crafting clean, modern, and intuitive interfaces focused on brand identity and effortless user journeys.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 relative overflow-hidden reveal">
+                    <span class="font-display font-extrabold text-5xl text-white/5 absolute top-4 right-5 select-none">03</span>
+                    <div class="text-[#00d4ff] font-display font-bold text-sm tracking-widest mb-3">STEP 03</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Writing clean, scalable, and secure code with regular progress demos and thorough cross-device testing.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 relative overflow-hidden reveal">
+                    <span class="font-display font-extrabold text-5xl text-white/5 absolute top-4 right-5 select-none">04</span>
+                    <div class="text-[#00d4ff] font-display font-bold text-sm tracking-widest mb-3">STEP 04</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Launch & Support</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Smooth deployment to cloud servers or Play Store, followed by reliable maintenance and feature updates.</p>
+                </div>
+            </div>
+
+            <!-- Technology Badges Row -->
+            <div class="glass-card rounded-3xl p-8 sm:p-10 text-center reveal">
+                <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400 mb-6">Technologies We Build With</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">HTML5</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">CSS3</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">JavaScript</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">Flutter</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">Firebase</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">Python</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">Node.js</span>
+                    <span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium text-slate-200 hover:border-cyan-400/50 hover:text-[#00d4ff] transition-colors">GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & QUOTE SECTION ==================== -->
+    <section id="contact" class="py-24 bg-[#071024]/60 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-[#00d4ff] font-semibold text-sm uppercase tracking-widest">Get In Touch</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-3 mb-4">Start Your Project Today</h2>
+                <p class="text-slate-400 text-base sm:text-lg">Have an idea for a website, mobile app, or automation system? Let's discuss and bring it to life.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Side: Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <!-- Email Card -->
+                    <a href="mailto:vortexlanka.info@gmail.com" class="glass-card rounded-2xl p-6 flex items-center gap-5 group">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-[#00d4ff] shrink-0 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Official Email</div>
+                            <div class="text-white font-semibold text-base sm:text-lg group-hover:text-[#00d4ff] transition-colors break-all">vortexlanka.info@gmail.com</div>
+                        </div>
+                    </a>
+
+                    <!-- Location Card -->
+                    <div class="glass-card rounded-2xl p-6 flex items-center gap-5">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-[#00d4ff] shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Location</div>
+                            <div class="text-white font-semibold text-base sm:text-lg">Sri Lanka (Worldwide Remote)</div>
+                        </div>
+                    </div>
+
+                    <!-- Prominent WhatsApp Direct Button -->
+                    <!-- NOTE: Replace 947XXXXXXXX below with your actual WhatsApp number (with country code, no +) -->
+                    <div class="glass-card rounded-2xl p-6 border-emerald-500/25 bg-gradient-to-br from-emerald-950/40 to-navy-900/80">
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Prefer a Quick Chat?</h3>
+                        <p class="text-slate-400 text-sm mb-5">Message our team directly on WhatsApp for fast project estimates and consultations.</p>
+                        <a href="https://wa.me/947XXXXXXXX?text=Hello%20Vortex%20Lanka!%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive Get a Quote Form -->
+                <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-10 reveal">
+                    <h3 class="font-display font-bold text-2xl text-white mb-6">Get a Free Quote</h3>
+                    <form id="quote-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="full-name" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Full Name *</label>
+                                <input type="text" id="full-name" required placeholder="e.g., Kasun Perera" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#00d4ff] focus:ring-1 focus:ring-[#00d4ff] transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Email Address *</label>
+                                <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#00d4ff] focus:ring-1 focus:ring-[#00d4ff] transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Select Service *</label>
+                            <select id="service" required class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/10 text-white focus:outline-none focus:border-[#00d4ff] focus:ring-1 focus:ring-[#00d4ff] transition-colors">
+                                <option value="Web Development">Web Development</option>
+                                <option value="Mobile App Development (Flutter)">Mobile App Development (Flutter)</option>
+                                <option value="Custom Software / LMS Portal">Custom Software / LMS Portal</option>
+                                <option value="Automation & WhatsApp Bots">Automation & WhatsApp Bots</option>
+                                <option value="Other / Consultation">Other / Consultation</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">Project Details *</label>
+                            <textarea id="message" rows="4" required placeholder="Tell us about your project, timeline, and goals..." class="w-full px-4 py-3.5 rounded-xl bg-navy-950/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-[#00d4ff] focus:ring-1 focus:ring-[#00d4ff] transition-colors resize-none"></textarea>
+                        </div>
+
+                        <!-- Form Error Message -->
+                        <div id="form-error" class="hidden text-sm text-rose-400 bg-rose-500/10 border border-rose-500/25 rounded-xl px-4 py-3"></div>
+
+                        <button type="submit" class="btn-glow w-full py-4 rounded-xl text-base font-semibold text-white tracking-wide">
+                            Submit Project Inquiry
+                        </button>
+                    </form>
+
+                    <!-- Post-Submit Quick Action Box -->
+                    <div id="form-success-box" class="hidden mt-6 p-5 rounded-2xl bg-cyan-500/10 border border-cyan-400/30">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <h4 class="font-display font-bold text-white">Inquiry Prepared!</h4>
+                        </div>
+                        <p class="text-sm text-slate-300 mb-4">Choose how you'd like to send your project brief directly to our team:</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a id="direct-email-link" href="#" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors">
+                                Send via Email
+                            </a>
+                            <a id="direct-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                                Send via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-[#030712] border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="md:col-span-5">
+                    <a href="#home" class="flex items-center gap-3 mb-4">
+                        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 12H20.5L32 41.5L43.5 12H56L36.5 56H27.5L8 12Z" fill="url(#vortexGradMain)"/>
+                            <path d="M19 12H26.5L32 27.5L37.5 12H45L34.8 37.5C33.8 40 30.2 40 29.2 37.5L19 12Z" fill="url(#vortexGradInner)" opacity="0.9"/>
+                        </svg>
+                        <span class="font-display font-bold text-xl tracking-wider text-white">VORTEX <span class="text-[#00d4ff]">LANKA</span></span>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                        Building the Next Generation of Digital Solutions. Your trusted Sri Lankan technology partner for modern web apps, mobile apps, custom LMS, and AI automation.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#home" class="hover:text-[#00d4ff] transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-[#00d4ff] transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-[#00d4ff] transition-colors">Portfolio</a></li>
+                        <li><a href="#process" class="hover:text-[#00d4ff] transition-colors">Our Process</a></li>
+                        <li><a href="#contact" class="hover:text-[#00d4ff] transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social Links -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-semibold text-white mb-4">Connect With Us</h4>
+                    <div class="flex items-center gap-3 mb-4">
+                        <!-- GitHub -->
+                        <a href="#" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#00d4ff] hover:border-cyan-400/50 transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#00d4ff] hover:border-cyan-400/50 transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#00d4ff] hover:border-cyan-400/50 transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-[#00d4ff] hover:border-cyan-400/50 transition-all">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                    <p class="text-xs text-slate-500">Email: vortexlanka.info@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Vortex Lanka. All rights reserved.</p>
+                <p>Crafted with precision in Sri Lanka</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PORTFOLIO DETAIL MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card bg-[#0a1428] border border-cyan-400/30 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all">
+            <!-- Modal Header Graphic -->
+            <div id="modal-banner" class="h-44 relative flex items-center justify-center p-6">
+                <button id="close-modal-btn" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+                <div id="modal-icon-container"></div>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-7 sm:p-8">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-cyan-500/15 text-[#00d4ff] mb-3"></span>
+                <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white mb-3"></h3>
+                <p id="modal-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6"></p>
+                
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Key Highlights & Tech Stack</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button id="modal-close-secondary" class="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 transition-colors">Close</button>
+                    <a href="#contact" id="modal-quote-btn" class="btn-glow px-6 py-2.5 rounded-xl text-sm font-semibold text-white">Request Similar Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#0a1428] border border-cyan-400/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toast-message" class="text-sm font-medium">Success!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. Portfolio Data (Zero external images — uses stylized CSS/SVG UI mockups)
+        const projects = [
+            {
+                id: 1,
+                title: "Studyplan Mobile App",
+                category: "mobile",
+                categoryLabel: "Mobile App",
+                shortDesc: "Flutter & Firebase Android study planner and productivity app designed for students.",
+                fullDesc: "A complete cross-platform mobile productivity application built with Flutter and Firebase. Features smart study timetables, exam countdowns, daily focus trackers, and cloud sync so students can stay organized effortlessly.",
+                tags: ["Flutter", "Firebase", "Android", "Cloud Sync", "Dark UI"],
+                gradient: "from-blue-600/30 via-cyan-500/20 to-navy-900",
+                mockupSvg: `
+                    <div class="w-28 h-40 rounded-2xl bg-[#050b18] border-2 border-cyan-400/40 p-2.5 shadow-xl flex flex-col justify-between">
+                        <div class="w-8 h-1 bg-slate-700 rounded-full mx-auto"></div>
+                        <div class="space-y-1.5">
+                            <div class="h-2 w-14 bg-[#00d4ff] rounded-full"></div>
+                            <div class="h-6 w-full bg-blue-600/30 rounded-lg border border-blue-400/30"></div>
+                            <div class="h-6 w-full bg-cyan-500/20 rounded-lg border border-cyan-400/30"></div>
+                            <div class="h-6 w-full bg-white/5 rounded-lg"></div>
+                        </div>
+                        <div class="h-1.5 w-10 bg-slate-600 rounded-full mx-auto"></div>
+                    </div>`
+            },
+            {
+                id: 2,
+                title: "ICT With Chanuka Portal",
+                category: "web",
+                categoryLabel: "Web / LMS",
+                shortDesc: "Online class LMS, student management & protected video recording platform.",
+                fullDesc: "A custom-built Learning Management System tailored for Sri Lankan A/L & O/L ICT classes. Includes secure student authentication, protected lesson recording playback, automated class access control, and an intuitive admin dashboard.",
+                tags: ["Custom LMS", "Protected Video", "Student Portal", "Responsive Web"],
+                gradient: "from-indigo-600/30 via-blue-600/20 to-navy-900",
+                mockupSvg: `
+                    <div class="w-52 h-32 rounded-xl bg-[#050b18] border border-blue-400/40 p-3 shadow-xl flex flex-col justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <div class="flex gap-2 items-center my-auto">
+                            <div class="w-24 h-16 rounded-lg bg-gradient-to-br from-blue-600/40 to-cyan-500/30 flex items-center justify-center border border-cyan-400/30">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <div class="flex-1 space-y-1.5">
+                                <div class="h-2 w-full bg-slate-600 rounded"></div>
+                                <div class="h-2 w-3/4 bg-cyan-400/60 rounded"></div>
+                                <div class="h-2 w-1/2 bg-slate-700 rounded"></div>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 3,
+                title: "Event QR Ticketing System",
+                category: "web",
+                categoryLabel: "Web / Full-Stack",
+                shortDesc: "Flask full-stack event management with automated email passes & QR verification.",
+                fullDesc: "An end-to-end event registration and ticketing platform powered by Python Flask. Automatically generates unique QR code passes, emails digital tickets to attendees, and provides a real-time mobile QR scanner for fast check-ins.",
+                tags: ["Python Flask", "QR Verification", "Automated Email", "Admin Dashboard"],
+                gradient: "from-cyan-600/30 via-teal-500/20 to-navy-900",
+                mockupSvg: `
+                    <div class="w-44 h-32 rounded-xl bg-[#050b18] border border-cyan-400/40 p-3 shadow-xl flex items-center justify-between gap-3">
+                        <div class="space-y-2 flex-1">
+                            <div class="text-[10px] font-bold text-[#00d4ff] tracking-wider">VIP PASS</div>
+                            <div class="h-2 w-full bg-slate-600 rounded"></div>
+                            <div class="h-2 w-2/3 bg-slate-700 rounded"></div>
+                            <div class="inline-block px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-semibold">VERIFIED</div>
+                        </div>
+                        <div class="w-16 h-16 rounded-lg bg-white p-1.5 grid grid-cols-3 gap-0.5 shrink-0">
+                            <div class="bg-navy-950 rounded-sm"></div><div class="bg-transparent"></div><div class="bg-navy-950 rounded-sm"></div>
+                            <div class="bg-transparent"></div><div class="bg-navy-950 rounded-sm"></div><div class="bg-navy-950 rounded-sm"></div>
+                            <div class="bg-navy-950 rounded-sm"></div><div class="bg-navy-950 rounded-sm"></div><div class="bg-transparent"></div>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 4,
+                title: "Savinka Restaurant & Bar",
+                category: "web",
+                categoryLabel: "Web Design",
+                shortDesc: "Modern responsive hospitality & dining website with sleek menu showcase.",
+                fullDesc: "A refined, mobile-first hospitality website crafted for Savinka Restaurant & Bar. Features an interactive digital menu, ambiance gallery, table reservation inquiries, and fast loading speeds across all devices.",
+                tags: ["HTML5 / CSS3", "Tailwind CSS", "Hospitality UI", "Mobile-First"],
+                gradient: "from-amber-500/20 via-blue-600/20 to-navy-900",
+                mockupSvg: `
+                    <div class="w-52 h-32 rounded-xl bg-[#050b18] border border-amber-400/30 p-3 shadow-xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center">
+                            <div class="text-[10px] font-display font-bold text-amber-300 tracking-widest">SAVINKA</div>
+                            <div class="w-10 h-2 bg-white/10 rounded-full"></div>
+                        </div>
+                        <div class="my-auto text-center space-y-1.5">
+                            <div class="h-2.5 w-32 bg-white/80 rounded mx-auto"></div>
+                            <div class="h-1.5 w-24 bg-slate-500 rounded mx-auto"></div>
+                            <div class="mt-2 inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[9px] text-amber-200">Reserve Table</div>
+                        </div>
+                    </div>`
+            },
+            {
+                id: 5,
+                title: "AI WhatsApp Assistant Bot",
+                category: "automation",
+                categoryLabel: "Automation & AI",
+                shortDesc: "Node.js & Gemini AI powered media and chat automation bot.",
+                fullDesc: "A smart 24/7 WhatsApp automation assistant built on Node.js and integrated with Gemini AI. Handles instant customer inquiries, automated media processing, command-based workflows, and custom business notifications.",
+                tags: ["Node.js", "Gemini AI", "WhatsApp API", "Workflow Automation"],
+                gradient: "from-emerald-500/25 via-cyan-500/20 to-navy-900",
+                mockupSvg: `
+                    <div class="w-52 h-32 rounded-xl bg-[#050b18] border border-emerald-400/40 p-3 shadow-xl flex flex-col justify-center gap-2">
+                        <div class="self-start max-w-[75%] px-2.5 py-1.5 rounded-xl rounded-tl-none bg-white/10 text-[10px] text-slate-300">Hi, need a quote?</div>
+                        <div class="self-end max-w-[80%] px-2.5 py-1.5 rounded-xl rounded-tr-none bg-emerald-500/25 border border-emerald-400/30 text-[10px] text-emerald-200 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            AI Bot: Instant reply sent!
+                        </div>
+                    </div>`
+            }
+        ];
+
+        // 2. Render Portfolio Grid & Filter Logic
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+                card.innerHTML = `
+                    <div class="h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center p-6 relative overflow-hidden border-b border-white/5">
+                        <div class="transform group-hover:scale-105 transition-transform duration-300">
+                            ${project.mockupSvg}
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-navy-950/75 text-[#00d4ff] border border-cyan-400/25 backdrop-blur-md">
+                            ${project.categoryLabel}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white group-hover:text-[#00d4ff] transition-colors mb-2">${project.title}</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">${project.shortDesc}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                            <span class="text-xs font-medium text-cyan-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                View Details
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', () => openProjectModal(project));
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-[#00d4ff]', 'text-[#050b18]');
+                    b.classList.add('bg-white/5', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-[#00d4ff]', 'text-[#050b18]');
+                btn.classList.remove('bg-white/5', 'text-slate-300');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // 3. Portfolio Detail Modal Logic
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const closeModalSecondary = document.getElementById('modal-close-secondary');
+        const modalQuoteBtn = document.getElementById('modal-quote-btn');
+
+        function openProjectModal(project) {
+            document.getElementById('modal-banner').className = `h-48 relative flex items-center justify-center p-6 bg-gradient-to-br ${project.gradient}`;
+            document.getElementById('modal-icon-container').innerHTML = project.mockupSvg;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.fullDesc;
+            document.getElementById('modal-tags').innerHTML = project.tags.map(tag => 
+                `<span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">${tag}</span>`
+            ).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeProjectModal);
+        closeModalSecondary.addEventListener('click', closeProjectModal);
+        modalQuoteBtn.addEventListener('click', closeProjectModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        // 4. Mobile Hamburger Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            hamburgerIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        }));
+
+        // 5. Quote Form Validation, Toast & Direct Email/WhatsApp Actions
+        const quoteForm = document.getElementById('quote-form');
+        const formError = document.getElementById('form-error');
+        const formSuccessBox = document.getElementById('form-success-box');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                formError.textContent = "Please fill in all required fields.";
+                formError.classList.remove('hidden');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                formError.textContent = "Please enter a valid email address.";
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            formError.classList.add('hidden');
+
+            // Build direct Mailto & WhatsApp links
+            const subject = encodeURIComponent(`Project Inquiry: ${service} - ${name}`);
+            const body = encodeURIComponent(`Hello Vortex Lanka,\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nProject Details:\n${message}`);
+            
+            document.getElementById('direct-email-link').href = `mailto:vortexlanka.info@gmail.com?subject=${subject}&body=${body}`;
+            // NOTE: Replace 947XXXXXXXX with your actual WhatsApp number
+            document.getElementById('direct-wa-link').href = `https://wa.me/947XXXXXXXX?text=${body}`;
+
+            formSuccessBox.classList.remove('hidden');
+            showToast("Project inquiry ready! Choose Email or WhatsApp below.");
+            quoteForm.reset();
+        });
+
+        // 6. Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 7. Animated Hero Particle / Constellation Canvas
+        function initHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+
+            function resize() {
+                width = canvas.width = canvas.parentElement.offsetWidth;
+                height = canvas.height = canvas.parentElement.offsetHeight;
+                createParticles();
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(Math.floor((width * height) / 16000), 75);
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: (Math.random() - 0.5) * 0.45,
+                        r: Math.random() * 1.8 + 0.8
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 212, 255, 0.55)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - dist / 130) * 0.25})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            animate();
+        }
+
+        // Initialize everything on window load
+        window.onload = function () {
+            renderProjects('all');
+            initHeroCanvas();
+        };
+    </script>
+</body>
+</html>
