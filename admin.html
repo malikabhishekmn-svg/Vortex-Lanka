@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex Lanka | Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050a18;
+      --panel: #0b132b;
+      --border: rgba(0, 212, 255, 0.18);
+      --cyan: #00d4ff;
+      --blue: #2563eb;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px; }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .login-card { width: 100%; max-width: 400px; }
+    .login-card h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .login-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+
+    label { display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 500; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #050a18;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #04101f; }
+    .btn-outline { background: rgba(255,255,255,0.05); color: #e2e8f0; border-color: rgba(255,255,255,0.14); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Dashboard Topbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      min-height: 44px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 212, 255, 0.15);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .item-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .item-row {
+      background: rgba(5, 10, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .item-row h4 { font-size: 1rem; margin-bottom: 4px; }
+    .item-row small { color: var(--cyan); display: block; margin-bottom: 6px; font-weight: 600; }
+    .item-row p { color: var(--muted); font-size: 0.85rem; }
+
+    .row-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .msg { font-size: 0.86rem; margin-top: 10px; color: var(--cyan); min-height: 20px; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      .item-row { flex-direction: column; }
+      .row-actions { width: 100%; }
+      .row-actions .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginView" class="login-wrap">
+    <form class="card login-card" id="loginForm">
+      <h1>Vortex Lanka Admin</h1>
+      <p>Sign in to manage team members and portfolio projects.</p>
+      <label for="email">Admin Email</label>
+      <input type="email" id="email" required placeholder="vortexlanka.info@gmail.com" />
+      <label for="password">Password</label>
+      <input type="password" id="password" required placeholder="••••••••" />
+      <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashView" class="container hidden">
+    <div class="topbar">
+      <div>
+        <h2 style="font-size:1.35rem;">Vortex Lanka Dashboard</h2>
+        <small style="color:var(--muted);" id="adminEmail"></small>
+      </div>
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-outline">View Live Site</a>
+        <button id="logoutBtn" class="btn btn-danger">Logout</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="projects">Manage Projects</button>
+      <button class="tab-btn" data-tab="team">Manage Team</button>
+    </div>
+
+    <!-- Projects Tab -->
+    <div id="tab-projects" class="layout">
+      <form class="card" id="projectForm">
+        <h3 id="pFormTitle" style="margin-bottom:16px;">Add New Project</h3>
+        <input type="hidden" id="pId" />
+        <label>Project Title</label>
+        <input type="text" id="pTitle" required placeholder="e.g., Studyplan App" />
+        <label>Category</label>
+        <select id="pCategory">
+          <option value="Web">Web</option>
+          <option value="Mobile">Mobile</option>
+          <option value="Automation">Automation</option>
+        </select>
+        <label>Description</label>
+        <textarea id="pDesc" rows="3" required placeholder="Short project summary..."></textarea>
+        <label>Tech Tags (comma separated)</label>
+        <input type="text" id="pTags" placeholder="Flutter, Firebase, Android" />
+        <label>Thumbnail Image URL (optional)</label>
+        <input type="url" id="pImg" placeholder="https://..." />
+        <label>Live Project URL (optional)</label>
+        <input type="url" id="pLink" placeholder="https://..." />
+        <div style="display:flex; gap:10px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save Project</button>
+          <button type="button" id="pCancel" class="btn btn-outline hidden">Cancel</button>
+        </div>
+        <div class="msg" id="pMsg"></div>
+      </form>
+
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Current Projects</h3>
+        <div class="item-list" id="projectsList">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Team Tab -->
+    <div id="tab-team" class="layout hidden">
+      <form class="card" id="teamForm">
+        <h3 id="tFormTitle" style="margin-bottom:16px;">Add Team Member</h3>
+        <input type="hidden" id="tId" />
+        <label>Full Name</label>
+        <input type="text" id="tName" required placeholder="e.g., Malik Abhishek" />
+        <label>Role / Position</label>
+        <input type="text" id="tRole" required placeholder="e.g., Founder & Lead Developer" />
+        <label>Short Bio</label>
+        <textarea id="tBio" rows="3" required placeholder="Brief bio..."></textarea>
+        <label>Skills (comma separated)</label>
+        <input type="text" id="tSkills" placeholder="Full-Stack Web, Flutter, Firebase" />
+        <label>Photo URL or Filename (e.g. founder.jpg)</label>
+        <input type="text" id="tPhoto" placeholder="founder.jpg or https://..." />
+        <label>GitHub URL (optional)</label>
+        <input type="url" id="tGithub" placeholder="https://github.com/..." />
+        <label>WhatsApp Number (optional, e.g. 94771234567)</label>
+        <input type="text" id="tWa" placeholder="94771234567" />
+        <label>Display Order (1 = First)</label>
+        <input type="number" id="tOrder" value="1" min="1" />
+        <div style="display:flex; gap:10px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save Member</button>
+          <button type="button" id="tCancel" class="btn btn-outline hidden">Cancel</button>
+        </div>
+        <div class="msg" id="tMsg"></div>
+      </form>
+
+      <div class="card">
+        <h3 style="margin-bottom:16px;">Team Members</h3>
+        <div class="item-list" id="teamList">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ======= PASTE THE SAME FIREBASE CONFIG HERE =======
+    const firebaseConfig = {
+  apiKey: "AIzaSyA_HBFSs8xsaq3DWKUl5D7Xsvlq9c34Ju4",
+  authDomain: "vortex-758d9.firebaseapp.com",
+  projectId: "vortex-758d9",
+  storageBucket: "vortex-758d9.firebasestorage.app",
+  messagingSenderId: "322131784641",
+  appId: "1:322131784641:web:7450deba821e80785ff540",
+  measurementId: "G-7DLQ78RJ91"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginView = document.getElementById("loginView");
+    const dashView = document.getElementById("dashView");
+
+    // Auth
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = "Signing in...";
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("email").value, document.getElementById("password").value);
+        msg.textContent = "";
+      } catch (err) {
+        msg.textContent = "Login failed: " + err.message;
+      }
+    });
+
+    document.getElementById("logoutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, user => {
+      if (user) {
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        document.getElementById("adminEmail").textContent = user.email;
+        loadProjects();
+        loadTeam();
+      } else {
+        dashView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-projects").classList.toggle("hidden", btn.dataset.tab !== "projects");
+        document.getElementById("tab-team").classList.toggle("hidden", btn.dataset.tab !== "team");
+      };
+    });
+
+    const splitCsv = v => v.split(",").map(s => s.trim()).filter(Boolean);
+
+    // ===== PROJECTS CRUD =====
+    let projectsCache = [];
+    async function loadProjects() {
+      const snap = await getDocs(query(collection(db, "projects"), orderBy("createdAt", "desc")));
+      projectsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const el = document.getElementById("projectsList");
+      if (!projectsCache.length) { el.innerHTML = `<p style="color:var(--muted);">No projects added yet.</p>`; return; }
+      el.innerHTML = projectsCache.map(p => `
+        <div class="item-row">
+          <div>
+            <small>${p.category}</small>
+            <h4>${p.title}</h4>
+            <p>${p.description}</p>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-outline" onclick="editProject('${p.id}')">Edit</button>
+            <button class="btn btn-danger" onclick="delProject('${p.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("projectForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const id = document.getElementById("pId").value;
+      const data = {
+        title: document.getElementById("pTitle").value.trim(),
+        category: document.getElementById("pCategory").value,
+        description: document.getElementById("pDesc").value.trim(),
+        tags: splitCsv(document.getElementById("pTags").value),
+        imageUrl: document.getElementById("pImg").value.trim(),
+        liveUrl: document.getElementById("pLink").value.trim(),
+        createdAt: Date.now()
+      };
+      if (id) await updateDoc(doc(db, "projects", id), data);
+      else await addDoc(collection(db, "projects"), data);
+      resetProjectForm();
+      document.getElementById("pMsg").textContent = "Saved successfully!";
+      loadProjects();
+    });
+
+    function resetProjectForm() {
+      document.getElementById("projectForm").reset();
+      document.getElementById("pId").value = "";
+      document.getElementById("pFormTitle").textContent = "Add New Project";
+      document.getElementById("pCancel").classList.add("hidden");
+    }
+    document.getElementById("pCancel").onclick = resetProjectForm;
+
+    window.editProject = id => {
+      const p = projectsCache.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("pId").value = p.id;
+      document.getElementById("pTitle").value = p.title || "";
+      document.getElementById("pCategory").value = p.category || "Web";
+      document.getElementById("pDesc").value = p.description || "";
+      document.getElementById("pTags").value = (p.tags || []).join(", ");
+      document.getElementById("pImg").value = p.imageUrl || "";
+      document.getElementById("pLink").value = p.liveUrl || "";
+      document.getElementById("pFormTitle").textContent = "Edit Project";
+      document.getElementById("pCancel").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.delProject = async id => {
+      if (!confirm("Delete this project?")) return;
+      await deleteDoc(doc(db, "projects", id));
+      loadProjects();
+    };
+
+    // ===== TEAM CRUD =====
+    let teamCache = [];
+    async function loadTeam() {
+      const snap = await getDocs(query(collection(db, "team"), orderBy("order", "asc")));
+      teamCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const el = document.getElementById("teamList");
+      if (!teamCache.length) { el.innerHTML = `<p style="color:var(--muted);">No team members added yet.</p>`; return; }
+      el.innerHTML = teamCache.map(m => `
+        <div class="item-row">
+          <div>
+            <small>#${m.order || 1} &middot; ${m.role}</small>
+            <h4>${m.name}</h4>
+            <p>${m.bio || ""}</p>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-outline" onclick="editMember('${m.id}')">Edit</button>
+            <button class="btn btn-danger" onclick="delMember('${m.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("teamForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const id = document.getElementById("tId").value;
+      const data = {
+        name: document.getElementById("tName").value.trim(),
+        role: document.getElementById("tRole").value.trim(),
+        bio: document.getElementById("tBio").value.trim(),
+        skills: splitCsv(document.getElementById("tSkills").value),
+        photoUrl: document.getElementById("tPhoto").value.trim(),
+        github: document.getElementById("tGithub").value.trim(),
+        whatsapp: document.getElementById("tWa").value.trim(),
+        order: Number(document.getElementById("tOrder").value) || 1
+      };
+      if (id) await updateDoc(doc(db, "team", id), data);
+      else await addDoc(collection(db, "team"), data);
+      resetTeamForm();
+      document.getElementById("tMsg").textContent = "Saved successfully!";
+      loadTeam();
+    });
+
+    function resetTeamForm() {
+      document.getElementById("teamForm").reset();
+      document.getElementById("tId").value = "";
+      document.getElementById("tOrder").value = "1";
+      document.getElementById("tFormTitle").textContent = "Add Team Member";
+      document.getElementById("tCancel").classList.add("hidden");
+    }
+    document.getElementById("tCancel").onclick = resetTeamForm;
+
+    window.editMember = id => {
+      const m = teamCache.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("tId").value = m.id;
+      document.getElementById("tName").value = m.name || "";
+      document.getElementById("tRole").value = m.role || "";
+      document.getElementById("tBio").value = m.bio || "";
+      document.getElementById("tSkills").value = (m.skills || []).join(", ");
+      document.getElementById("tPhoto").value = m.photoUrl || "";
+      document.getElementById("tGithub").value = m.github || "";
+      document.getElementById("tWa").value = m.whatsapp || "";
+      document.getElementById("tOrder").value = m.order || 1;
+      document.getElementById("tFormTitle").textContent = "Edit Team Member";
+      document.getElementById("tCancel").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.delMember = async id => {
+      if (!confirm("Remove this team member?")) return;
+      await deleteDoc(doc(db, "team", id));
+      loadTeam();
+    };
+  </script>
+</body>
+</html>
